@@ -1,0 +1,23 @@
+spring:
+  # -----------------------------------------------------------------
+  # 1. Datasource Configuration
+  # -----------------------------------------------------------------
+  datasource:
+    url: jdbc:mysql://localhost:3306/product_db
+    username: root
+    password: CCS-L1
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  # -----------------------------------------------------------------
+  # 2. Spring Data JPA/Hibernate Configuration
+  # -----------------------------------------------------------------
+  jpa:
+    hibernate:
+      # This strategy will automatically create/update the 'products' table
+      # based on your Product.java entity.
+      ddl-auto: update
+    # Enable this to see the SQL queries Hibernate generates (HIGHLY recommended)
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true # Makes the logged SQL easier to read

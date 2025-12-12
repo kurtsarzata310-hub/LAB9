@@ -1,22 +1,34 @@
 package com.SARZATA_.LAB7.Model;
 
-import lombok.Data; // Using Lombok for boilerplate code
+import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.AllArgsConstructor;
+import lombok.EqualsAndHashCode; // <-- NEW IMPORT
+import jakarta.persistence.*;
+import java.util.Set;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
-// @Data automatically generates getters, setters, toString(),
-// hashCode(), and equals() for all fields. [cite: 31]
+@Entity
+@Table(name = "products")
 @Data
-@NoArgsConstructor // Lombok's way of creating a default constructor
-@AllArgsConstructor // Lombok's way of creating a constructor with all arguments
+@NoArgsConstructor
+@AllArgsConstructor
 public class Product {
 
-    // Unique identifier (required for various API operations) [cite: 16]
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // Name of the product [cite: 16]
+    @Column(nullable = false)
     private String name;
 
-    // Price of the product [cite: 16]
+    @Column(nullable = false)
     private Double price;
+
+    // FIX 1: Exclude from Lombok's equals/hashCode to prevent ConcurrentModificationException
+    @EqualsAndHashCode.Exclude
+    // FIX 2: Ignore during JSON serialization to prevent LazyInitializationException
+    @JsonIgnore
+    @ManyToMany(mappedBy = "products")
+    private Set<Invoice> invoices;
 }
